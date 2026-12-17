@@ -186,21 +186,27 @@ if(contactForm){
     button.disabled=true;
     button.textContent='Enviando...';
     status.textContent='Enviando sua mensagem...';
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),12000);
     try{
       const response=await fetch('https://formsubmit.co/ajax/julianavasconcelosoliver@gmail.com',{
         method:'POST',
         headers:{Accept:'application/json'},
-        body:new FormData(contactForm)
+        body:new FormData(contactForm),
+        signal:controller.signal
       });
       const result=await response.json();
+      clearTimeout(timeout);
       if(!response.ok||result.success!==true&&result.success!=='true'){
         throw new Error(result.message||'Não foi possível enviar a mensagem.');
       }
       contactForm.reset();
       status.textContent='Mensagem enviada com sucesso! Obrigada pelo contato.';
     }catch(error){
-      status.textContent='Não foi possível enviar agora. Tente novamente ou escreva para julianavasconcelosoliver@gmail.com.';
-      console.error('Erro ao enviar formulário:',error);
+      clearTimeout(timeout);
+      status.textContent='O serviço demorou para responder. Abrindo o envio seguro...';
+      console.warn('Fallback do formulário de contato:',error);
+      setTimeout(()=>contactForm.submit(),300);
     }finally{
       button.disabled=false;
       button.textContent=originalText;
