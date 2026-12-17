@@ -192,18 +192,32 @@ if(contactForm){
 
 const hm=()=>new Date().toTimeString().slice(0,5);
 const KB=[
-[/projeto|trabalh|portf/,'A Juliana criou o site da cafeteria Encanto do Grão, este portfólio e esta assistente. Os próximos projetos vão focar em IA e automação.'],
-[/stack|tecnolog|skill|habilidad|linguagem/,'Tem base prática em HTML, CSS e JavaScript. Está aprofundando Python, SQL, Power BI e lógica; utiliza Git, GitHub e VS Code.'],
-[/\bia\b|inteligência|automa/,'Ela usa IA para acelerar o desenvolvimento, estudar e automatizar tarefas, e concluiu o curso de soluções de IA no GitHub.'],
+[/projeto|trabalh|portf/,'A Juliana criou o site da cafeteria Encanto do Grão, este portfólio e a Luna. Os próximos projetos vão focar em IA e automação.'],
+[/stack|tecnolog|skill|habilidad|linguagem/,'Ela tem base em HTML5, CSS3, JavaScript, Flexbox e CSS Grid. Também estudia Python, SQL, lógica, estruturas de dados e Power BI.'],
+[/\bia\b|inteligência|automa|chatgpt|gemini|claude|copilot/,'Ela utiliza ChatGPT, Gemini, Claude e GitHub Copilot como apoio à aprendizagem, pesquisa e desenvolvimento.'],
 [/experi|trabalhou|estágio|estagi/,'Atuou com social media na UFAM, atendimento em call center na área de saúde e atualmente trabalha como jovem aprendiz na área de RH da Murano Veículos Fiat.'],
-[/estuda|facul|curso|forma|certific/,'Ela cursa Análise e Desenvolvimento de Sistemas na Estácio. Para informações atualizadas sobre disciplinas e certificados, consulte diretamente a Juliana.'],
+[/estuda|facul|curso|forma|certific|período/,'Ela cursa Análise e Desenvolvimento de Sistemas na Estácio e está no 4º período. Os certificados podem ser baixados na seção Meus Certificados.'],
 [/contato|email|falar|whats|contrat|vaga/,'Ela está disponível para estágio e aberta a trabalho remoto. Use o formulário de contato ou escreva para julianavasconcelosoliver@gmail.com.'],
-[/quem|sobre|juliana|você|voce/,'Sou um assistente demonstrativo do portfólio da Juliana. Minhas respostas são pré-programadas e não uso um modelo de IA conectado. Posso ajudar com portfólio, experiência ou projetos dela.']];
+[/quem|sobre|juliana|você|voce/,'Sou a Luna, assistente virtual demonstrativa do portfólio da Juliana. Minhas respostas são pré-programadas e não uso uma API de IA conectada. Posso ajudar com perfil, experiência, habilidades ou projetos.']];
 function add(t,u,h){const d=document.createElement('div');d.className='m'+(u?' u':'');if(h)d.innerHTML=t;else{d.textContent=t;if(!u||1){const s=document.createElement('small');s.textContent=hm();d.append(s)}}$('#msgs').append(d);$('#msgs').scrollTop=1e9;return d}
-add('Oi! Sou o assistente demonstrativo do portfólio da Juliana. Tenho respostas pré-programadas sobre o perfil, a experiência e os projetos dela.');
+add('Oi! Sou a Luna, assistente virtual demonstrativa do portfólio da Juliana. Posso falar sobre perfil, experiência, habilidades, projetos e contatos.');
 ['Quais são os projetos?','Qual é a stack?','Como ela usa IA?','Como entrar em contato?'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>ask(t);$('#sug').append(b)});
 function ask(q){add(q,1);$('#sug').style.display='none';const w=add('<span class="dots"><span></span><span></span><span></span></span>',0,1);
 const r=(KB.find(k=>k[0].test(q.toLowerCase()))||[0,'Ainda não sei responder isso. Pergunte sobre projetos, stack, experiência ou contato.'])[1];
 setTimeout(()=>{w.textContent=r;const s=document.createElement('small');s.textContent=hm();w.append(s);$('#msgs').scrollTop=1e9},1000)}
 $('#cf').onsubmit=e=>{e.preventDefault();const v=$('#ci').value.trim();if(v){$('#ci').value='';ask(v)}};
-$('#fab').onclick=()=>$('#chat').classList.toggle('on');$('#x').onclick=()=>$('#chat').classList.remove('on');
+const chat=$('#chat'),fab=$('#fab'),chatInput=$('#ci');
+function setLuna(open){
+  chat.classList.toggle('on',open);
+  fab.setAttribute('aria-expanded',String(open));
+  fab.setAttribute('aria-label',open?'Fechar Luna':'Abrir Luna');
+  if(open) setTimeout(()=>chatInput.focus(),150);
+}
+fab.onclick=()=>setLuna(!chat.classList.contains('on'));
+$('#x').onclick=()=>setLuna(false);
+document.querySelectorAll('[data-luna-open]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    event.preventDefault();
+    setLuna(true);
+  });
+});

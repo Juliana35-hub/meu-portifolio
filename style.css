@@ -102,6 +102,10 @@ h1{font-size:clamp(2.6rem,6vw,4rem);line-height:1.1;margin:0 0 10px;font-weight:
 .ic div{text-align:center;font-size:.74rem;font-weight:600;color:var(--mut);transition:.25s}
 .ic div:hover{color:var(--ink);transform:translateY(-4px)}
 .ic b{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:14px;background:var(--card);border:1px solid var(--bd);font-size:.95rem;color:var(--ink)}
+.skills-heading{text-align:center}
+.skills-heading h2.t{margin:6px 0 12px}
+.skills-heading p{max-width:700px;margin:0 auto 56px;color:var(--mut);font-size:.84rem}
+.ic.five{grid-template-columns:repeat(5,1fr)}
 /* certificates */
 .cert-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
 .cert-heading .eyebrow{text-align:left}
@@ -201,7 +205,7 @@ section{padding:84px 18px}
 .tl::before{left:7px}.it,.it:nth-child(even){width:100%;margin-left:0;padding:0 0 28px 36px;text-align:left}
 .it::after,.it:nth-child(even)::after{left:1px;right:auto}.it:nth-child(odd) .chips{justify-content:flex-start}
 .sk,.ct{grid-template-columns:1fr}nav{justify-content:center}}
-@media(max-width:480px){.two,.dt{grid-template-columns:1fr}.ic{grid-template-columns:repeat(2,1fr)}.hero-actions{gap:8px}.hero-actions .btn{padding:12px 8px;gap:6px;font-size:.72rem}.cert-heading{gap:12px}.cert-heading h2.t{font-size:clamp(1.6rem,7vw,2rem)}.cert-controls{gap:6px}.cert-arrow{width:36px;height:36px}.cert-card{flex-basis:82%}}
+@media(max-width:480px){.two,.dt{grid-template-columns:1fr}.ic,.ic.five{grid-template-columns:repeat(2,1fr)}.hero-actions{gap:8px}.hero-actions .btn{padding:12px 8px;gap:6px;font-size:.72rem}.cert-heading{gap:12px}.cert-heading h2.t{font-size:clamp(1.6rem,7vw,2rem)}.cert-controls{gap:6px}.cert-arrow{width:36px;height:36px}.cert-card{flex-basis:82%}}
 @media(max-width:350px){.hero-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.hero-actions .btn{padding:10px 4px;gap:4px;font-size:.66rem}.hero-actions .btn svg{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
