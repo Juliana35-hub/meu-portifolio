@@ -117,12 +117,16 @@
 <span class="eyebrow">FALE COMIGO</span><h2 class="t">Contato</h2>
 <div class="ct">
 <div><h3>Envie um e-mail direto.</h3><p>Me conta sobre a vaga ou o projeto e eu respondo o quanto antes.</p><p style="color:var(--ink);font-weight:600;font-size:.85rem"><a href="mailto:julianavasconcelosoliver@gmail.com">julianavasconcelosoliver@gmail.com</a></p></div>
-<form class="fm" id="contact-form">
+<form class="fm" id="contact-form" action="https://formsubmit.co/julianavasconcelosoliver@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Nova mensagem pelo portfólio">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <div><label for="contact-name">Nome</label><input id="contact-name" name="name" placeholder="Seu nome" autocomplete="name" required></div>
 <div><label for="contact-email">E-mail</label><input id="contact-email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required></div>
 <div><label for="contact-message">Mensagem</label><textarea id="contact-message" name="message" rows="5" placeholder="Conte um pouco sobre a oportunidade ou projeto..." required></textarea></div>
 <button class="btn d" type="submit">Enviar mensagem</button>
-<p class="form-status" id="form-status" role="status" aria-live="polite">Ao enviar, seu aplicativo de e-mail será aberto com a mensagem preenchida.</p>
+<p class="form-status" id="form-status" role="status" aria-live="polite">Sua mensagem será enviada diretamente para o meu e-mail.</p>
 </form>
 </div>
 </section>

@@ -174,19 +174,37 @@ const words=['Front-end Developer','Back-end Developer','Full-Stack Developer','
 (function tp(){const s=words[w];c+=d?-1:1;$('#type').textContent=s.slice(0,c);let t=d?35:80;
 if(!d&&c===s.length){d=1;t=1500}else if(d&&c===0){d=0;w=(w+1)%words.length;t=400}setTimeout(tp,t)})();
 
-// Formulário sem backend: prepara um e-mail real no aplicativo padrão do visitante.
+// Envia o formulário por HTTPS, com o action do HTML como fallback sem JavaScript.
 const contactForm=$('#contact-form');
 if(contactForm){
-  contactForm.addEventListener('submit',event=>{
+  contactForm.addEventListener('submit',async event=>{
     event.preventDefault();
     if(!contactForm.reportValidity()) return;
-    const name=$('#contact-name').value.trim();
-    const email=$('#contact-email').value.trim();
-    const message=$('#contact-message').value.trim();
-    const subject=encodeURIComponent('Contato pelo portfólio — '+name);
-    const body=encodeURIComponent('Nome: '+name+'\\nE-mail: '+email+'\\n\\nMensagem:\\n'+message);
-    $('#form-status').textContent='Abrindo seu aplicativo de e-mail. Revise e envie a mensagem por lá.';
-    window.location.href='mailto:julianavasconcelosoliver@gmail.com?subject='+subject+'&body='+body;
+    const status=$('#form-status');
+    const button=contactForm.querySelector('[type="submit"]');
+    const originalText=button.textContent;
+    button.disabled=true;
+    button.textContent='Enviando...';
+    status.textContent='Enviando sua mensagem...';
+    try{
+      const response=await fetch('https://formsubmit.co/ajax/julianavasconcelosoliver@gmail.com',{
+        method:'POST',
+        headers:{Accept:'application/json'},
+        body:new FormData(contactForm)
+      });
+      const result=await response.json();
+      if(!response.ok||result.success!==true&&result.success!=='true'){
+        throw new Error(result.message||'Não foi possível enviar a mensagem.');
+      }
+      contactForm.reset();
+      status.textContent='Mensagem enviada com sucesso! Obrigada pelo contato.';
+    }catch(error){
+      status.textContent='Não foi possível enviar agora. Tente novamente ou escreva para julianavasconcelosoliver@gmail.com.';
+      console.error('Erro ao enviar formulário:',error);
+    }finally{
+      button.disabled=false;
+      button.textContent=originalText;
+    }
   });
 }
 
